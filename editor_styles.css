@@ -60,18 +60,25 @@ div[data-widget="bs-carousel"] .carousel-caption {
 /* Estilos de los apuntes (estilos_apuntes_moodle.css), limitados a .apuntes-moodle. Sin la regla «body» del original. */
 /* ============================================================
    SISTEMA VISUAL PARA APUNTES MOODLE
-   Estilo basado en el tema "classic" de Rise 360
+   Réplica del tema "classic" de Rise 360 (medidas tomadas del
+   SCORM renderizado, octubre de 2026)
    ============================================================
 
    Colores:
    - colorAccent: #00a1c0 (azul corporativo)
    - color-text: #000
-   - color-background: #fff (claro) / #000 (oscuro)
+   - color-background: #fff
 
    Tipografías:
-   - Body: Roboto (400)
-   - Headings: Roboto (700)
+   - Títulos y texto: Roboto (300, 400, 700)
    - UI: Lato
+   Se usan si el navegador o el tema de Moodle las tienen; si no,
+   Arial. Para tenerlas siempre, ver integracion_moodle/LEEME.md.
+
+   Medidas de Rise:
+   - Columna de texto: 760 px
+   - Texto: 17 px, interlineado 33 px, 34 px entre párrafos
+   - Separación entre bloques: 30 px arriba y abajo
 
    Compatibilidad Moodle:
    - Sin JavaScript
@@ -93,9 +100,13 @@ div[data-widget="bs-carousel"] .carousel-caption {
   --color-accent-light: #e6f7fa;
   --color-text: #000000;
   --color-text-muted: #555555;
+  --color-text-heading: #282828;
   --color-background: #ffffff;
   --color-background-muted: #f5f5f5;
-  --color-border: #e0e0e0;
+  --color-background-cell: #efefef;
+  --color-border: #dddddd;
+  --color-border-soft: rgba(0, 0, 0, 0.2);
+  --color-banner: #333333;
   --color-error: #de1d1d;
   --color-success: #4caf50;
   --color-warning: #ff9800;
@@ -116,11 +127,27 @@ div[data-widget="bs-carousel"] .carousel-caption {
   --font-ui: 'Lato', Arial, Helvetica, sans-serif;
   --font-mono: 'Courier New', Courier, monospace;
 
-  /* Medidas */
+  /* Medidas (Rise) */
   --block-padding: 30px;
-  --border-radius: 8px;
-  --max-width: 960px;
+  --border-radius: 4px;
+  --max-width: 760px;
+  --text-size: 1.0625rem;      /* 17 px */
+  --text-line: 1.94;           /* 33 px */
+  --text-gap: 2rem;            /* 34 px entre párrafos */
+  --bar-width: 76px;           /* barra de color de los títulos y destacados */
+  --bar-height: 4px;
+  --shadow-card: 0 2px 30px 0 rgba(0, 0, 0, 0.1);
+  --shadow-panel: 0 4px 12px 2px rgba(0, 0, 0, 0.05);
 }
+
+/* ------------------------------------------------------------
+   Tipografías (solo si están instaladas: sin descargas externas)
+   ------------------------------------------------------------
+*/
+@font-face { font-family: 'Roboto'; font-weight: 300; font-style: normal; src: local('Roboto Light'), local('Roboto-Light'); }
+@font-face { font-family: 'Roboto'; font-weight: 400; font-style: normal; src: local('Roboto'), local('Roboto-Regular'); }
+@font-face { font-family: 'Roboto'; font-weight: 400; font-style: italic; src: local('Roboto Italic'), local('Roboto-Italic'); }
+@font-face { font-family: 'Roboto'; font-weight: 700; font-style: normal; src: local('Roboto Bold'), local('Roboto-Bold'); }
 
 /* ------------------------------------------------------------
    Contenedor principal
@@ -133,8 +160,8 @@ div[data-widget="bs-carousel"] .carousel-caption {
   margin: 0 auto;
   padding: var(--block-padding) 0;
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--text-size);
+  line-height: var(--text-line);
   color: var(--color-text);
 }
 
@@ -152,11 +179,11 @@ div[data-widget="bs-carousel"] .carousel-caption {
 .apuntes-moodle ul,
 .apuntes-moodle ol {
   margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--text-gap);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-size);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: var(--text-line);
 }
 
 .apuntes-moodle p:last-child {
@@ -186,30 +213,74 @@ div[data-widget="bs-carousel"] .carousel-caption {
   color: var(--color-accent-dark);
 }
 
+/* Texto justificado, como en muchos cursos de Rise: se aplica al contenedor
+   (<div class="apuntes-moodle justificado">) o a un párrafo concreto. */
+.apuntes-moodle.justificado p,
+.apuntes-moodle.justificado li,
+.apuntes-moodle p.justificado {
+  text-align: justify;
+}
+
+/* Texto en el color de acento (p. ej., el título de un elemento de lista) */
+.apuntes-moodle .acento {
+  color: var(--color-accent);
+}
+
 /* ------------------------------------------------------------
    Encabezados
    ------------------------------------------------------------
+   h1 = título de la lección de Rise (con su barra de color debajo).
+   h2 = «texto destacado d» de Rise: barra de color encima y título grande.
+   h3 = subtítulo dentro de una sección.
 */
 .apuntes-moodle h1 {
   margin: 0 0 1.5rem 0;
-  padding: 0 0 1rem 0;
-  color: var(--color-text);
-  font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.3;
-  border-bottom: 2px solid var(--color-accent);
-}
-
-.apuntes-moodle h2 {
-  margin: 2rem 0 1rem 0;
   padding: 0;
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   font-weight: 700;
-  line-height: 1.4;
-  border-bottom: 1px solid var(--color-border);
+  line-height: 1.2;
+  border-bottom: 0;
+}
+
+.apuntes-moodle h1::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 5px;
+  margin-top: 1.75rem;
+  background: var(--color-accent);
+}
+
+.apuntes-moodle h2 {
+  margin: 3.75rem 0 1.25rem 0;
+  padding: 0;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 2.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  border-bottom: 0;
+}
+
+.apuntes-moodle h2::before {
+  content: "";
+  display: block;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  margin-bottom: 1.5rem;
+  background: var(--color-accent);
+}
+
+/* Título sin barra (bloque «encabezado» de Rise) */
+.apuntes-moodle h2.titulo-simple {
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+.apuntes-moodle h2.titulo-simple::before {
+  display: none;
 }
 
 .apuntes-moodle h3 {
@@ -217,7 +288,7 @@ div[data-widget="bs-carousel"] .carousel-caption {
   padding: 0;
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -231,6 +302,32 @@ div[data-widget="bs-carousel"] .carousel-caption {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.4;
+}
+
+/* ------------------------------------------------------------
+   Cabecera de la lección (Rise: «Lección N de M» + título)
+   ------------------------------------------------------------
+   <div class="cabecera-leccion">
+     <p class="leccion-numero">Lección 1 de 15</p>
+     <h1>Título</h1>
+   </div>
+*/
+.apuntes-moodle .cabecera-leccion {
+  margin: 0 0 var(--block-padding) 0;
+  padding: 1.25rem 0 3rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.apuntes-moodle .cabecera-leccion h1 {
+  margin-bottom: 0;
+}
+
+.apuntes-moodle .leccion-numero {
+  margin: 0 0 1rem 0;
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1.75;
+  letter-spacing: 0.5px;
 }
 
 /* ------------------------------------------------------------
@@ -286,27 +383,24 @@ div[data-widget="bs-carousel"] .carousel-caption {
 .apuntes-moodle pre code .output { color: var(--color-code-text); }
 
 /* ------------------------------------------------------------
-   Tablas
+   Tablas (bloque «tabla» de Rise)
    ------------------------------------------------------------
 */
 .apuntes-moodle table {
-  display: block;
   width: 100%;
-  margin: 1rem 0 1.5rem 0;
-  overflow-x: auto;
+  margin: var(--block-padding) 0;
   border-collapse: collapse;
   border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
 }
 
 .apuntes-moodle th,
 .apuntes-moodle td {
-  padding: 0.75rem 1rem;
+  padding: 15px;
   text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  border: 1px solid var(--color-border);
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -317,63 +411,522 @@ div[data-widget="bs-carousel"] .carousel-caption {
   font-weight: 700;
 }
 
-.apuntes-moodle tr:nth-child(even) td {
-  background: var(--color-background-muted);
+.apuntes-moodle th strong {
+  color: #ffffff;
 }
 
-.apuntes-moodle tr:last-child td {
-  border-bottom: 0;
+.apuntes-moodle caption {
+  padding: 0 0 0.75rem 0;
+  font-size: 0.75rem;
+  text-align: left;
+  caption-side: top;
 }
 
 /* ------------------------------------------------------------
    Bloques pedagógicos
    ------------------------------------------------------------
+   Tarjeta blanca con sombra, como las tarjetas de Rise; la etiqueta
+   en mayúsculas y en el color de su tipo.
 */
 /* Bloque base */
 .apuntes-moodle .bloque {
   position: relative;
-  margin: 1.25rem 0;
-  padding: 1rem 1.25rem;
+  margin: var(--block-padding) 0;
+  padding: 30px;
   color: var(--color-text);
-  background: var(--color-background-muted);
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-accent);
+  background: var(--color-background);
+  border: 0;
+  border-top: var(--bar-height) solid var(--color-accent);
   border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.apuntes-moodle .bloque p,
+.apuntes-moodle .bloque li {
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 /* Idea clave */
 .apuntes-moodle .bloque.idea {
-  border-left-color: var(--color-accent);
-  background: var(--color-accent-light);
+  border-top-color: var(--color-accent);
 }
 
 /* Ejemplo */
 .apuntes-moodle .bloque.ejemplo {
-  border-left-color: var(--color-success);
-  background: #f1f8f1;
+  border-top-color: var(--color-success);
 }
 
 /* Contraejemplo */
 .apuntes-moodle .bloque.contraejemplo {
-  border-left-color: var(--color-error);
-  background: #fff5f5;
+  border-top-color: var(--color-error);
 }
 
 /* Atención */
 .apuntes-moodle .bloque.atencion {
-  border-left-color: var(--color-warning);
-  background: #fff8e1;
+  border-top-color: var(--color-warning);
 }
 
 /* Etiqueta */
 .apuntes-moodle .etiqueta {
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+
+.apuntes-moodle .bloque.ejemplo .etiqueta { color: #2e7d32; }
+.apuntes-moodle .bloque.contraejemplo .etiqueta { color: #b71c1c; }
+.apuntes-moodle .bloque.atencion .etiqueta { color: #b35c00; }
+
+/* ------------------------------------------------------------
+   Banner con texto (bloque «imagen con texto superpuesto» de Rise)
+   ------------------------------------------------------------
+   Fondo oscuro, barra blanca y texto grande en blanco. Sin foto:
+   el texto (normalmente una definición) es lo que importa.
+   <div class="banner">
+     <p><strong>Texto principal…</strong></p>
+     <p class="banner-credito">Fuente: …</p>
+   </div>
+*/
+.apuntes-moodle .banner {
+  margin: 0 0 var(--block-padding) 0;
+  padding: 60px;
+  color: #ffffff;
+  background: var(--color-banner);
+}
+
+.apuntes-moodle .banner::before {
+  content: "";
+  display: block;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  margin-bottom: 30px;
+  background: #ffffff;
+}
+
+.apuntes-moodle .banner p {
+  max-width: 560px;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.apuntes-moodle .banner strong {
+  color: #ffffff;
+}
+
+.apuntes-moodle .banner .banner-credito {
+  margin: 1rem 0 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.apuntes-moodle .banner a {
+  color: var(--color-accent);
+}
+
+/* ------------------------------------------------------------
+   Textos destacados (bloques «statement» de Rise)
+   ------------------------------------------------------------
+   .destacado-lineas = statement a: centrado, en negrita, entre dos líneas.
+   .destacado-ligero = statement b: grande, ligero, centrado, barra encima.
+   .destacado-barra  = statement d: barra de color encima y texto en negrita.
+*/
+.apuntes-moodle .destacado-lineas {
+  margin: var(--block-padding) auto;
+  padding: 30px 0;
+  text-align: center;
+}
+
+.apuntes-moodle .destacado-lineas::before,
+.apuntes-moodle .destacado-lineas::after {
+  content: "";
+  display: block;
+  width: 100%;
+  max-width: 465px;
+  margin: 0 auto;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.apuntes-moodle .destacado-lineas p {
+  margin: 30px auto;
+  max-width: 440px;
+  font-weight: 700;
+  line-height: 2;
+  text-align: center;
+}
+
+.apuntes-moodle .destacado-ligero {
+  margin: 4.5rem 0 var(--block-padding) 0;
+  text-align: center;
+}
+
+.apuntes-moodle .destacado-ligero::before {
+  content: "";
+  display: block;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  margin: 0 auto 1.75rem auto;
+  background: var(--color-accent);
+}
+
+.apuntes-moodle .destacado-ligero p {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.apuntes-moodle .destacado-barra {
+  margin: var(--block-padding) 0;
+  padding: 20px 0;
+}
+
+.apuntes-moodle .destacado-barra::before {
+  content: "";
+  display: block;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  margin-bottom: 1.5rem;
+  background: var(--color-accent);
+}
+
+.apuntes-moodle .destacado-barra p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.67;
+}
+
+/* ------------------------------------------------------------
+   Lista numerada de Rise (números en círculos de color)
+   ------------------------------------------------------------
+   <ol class="lista-numerada"><li>…</li></ol>
+*/
+.apuntes-moodle ol.lista-numerada {
+  margin: var(--block-padding) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lista-numerada;
+}
+
+.apuntes-moodle ol.lista-numerada > li {
+  position: relative;
+  min-height: 40px;
+  margin-bottom: 30px;
+  padding-left: 66px;
+  line-height: 1.75;
+  counter-increment: lista-numerada;
+}
+
+.apuntes-moodle ol.lista-numerada > li::before {
+  content: counter(lista-numerada);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border-radius: 50%;
+  font-size: 1.125rem;
+  line-height: 40px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------
+   Tarjeta con botón (bloque «botón» de Rise)
+   ------------------------------------------------------------
+   <div class="tarjeta-enlace">
+     <div class="tarjeta-enlace-texto"><p><strong>Título</strong></p><p>Texto…</p></div>
+     <a class="boton" href="https://…">Texto descriptivo</a>
+   </div>
+*/
+.apuntes-moodle .tarjeta-enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin: var(--block-padding) 0;
+  padding: 0 37px;
+}
+
+.apuntes-moodle .tarjeta-enlace-texto {
+  flex: 1 1 auto;
+  max-width: 370px;
+}
+
+.apuntes-moodle .tarjeta-enlace-texto p {
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.67;
+}
+
+.apuntes-moodle .tarjeta-enlace-texto strong {
+  font-weight: 700;
+}
+
+.apuntes-moodle a.boton {
+  flex: 0 0 auto;
+  display: inline-block;
+  min-width: 170px;
+  padding: 0 20px;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: 0.48px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.apuntes-moodle a.boton:hover {
+  color: #ffffff;
+  background: var(--color-accent-dark);
+}
+
+/* ------------------------------------------------------------
+   Acordeón de Rise, con todos los paneles abiertos
+   ------------------------------------------------------------
+   El contenido esencial no se oculta (regla 14): mismo aspecto, siempre visible.
+   <div class="acordeon">
+     <section class="acordeon-panel"><h3>Título</h3><p>…</p></section>
+   </div>
+*/
+.apuntes-moodle .acordeon {
+  margin: var(--block-padding) 0;
+  background: var(--color-background);
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-panel);
+}
+
+.apuntes-moodle .acordeon-panel {
+  padding: 30px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.apuntes-moodle .acordeon-panel:first-child {
+  border-top: 0;
+}
+
+.apuntes-moodle .acordeon-panel h3 {
+  margin: 0 0 1rem 0;
+  color: var(--color-text-heading);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.apuntes-moodle .acordeon-panel p,
+.apuntes-moodle .acordeon-panel li,
+.apuntes-moodle .pestana p,
+.apuntes-moodle .pestana li {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.apuntes-moodle .acordeon-panel strong,
+.apuntes-moodle .pestana strong {
+  font-weight: 700;
+}
+
+.apuntes-moodle .acordeon-panel > :last-child,
+.apuntes-moodle .pestana > :last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   Pestañas de Rise, con todas las pestañas visibles
+   ------------------------------------------------------------
+   La cabecera enlaza con cada sección (anclas en la misma página).
+   <div class="pestanas">
+     <ul class="pestanas-cabecera"><li><a href="#p-1">Uno</a></li>…</ul>
+     <section class="pestana" id="p-1"><h3>Uno</h3>…</section>
+   </div>
+*/
+.apuntes-moodle .pestanas {
+  margin: var(--block-padding) 0;
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+
+.apuntes-moodle ul.pestanas-cabecera {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apuntes-moodle ul.pestanas-cabecera li {
+  flex: 1 1 0;
+  margin: 0;
+  background: var(--color-background-muted);
+  border: 1px solid var(--color-border);
+  border-left: 0;
+}
+
+.apuntes-moodle ul.pestanas-cabecera li:first-child {
+  background: var(--color-background);
+  border-left: 1px solid var(--color-border);
+  border-bottom-color: transparent;
+}
+
+.apuntes-moodle ul.pestanas-cabecera a {
+  display: block;
+  padding: 18px 20px;
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 20px;
+  letter-spacing: 1.44px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.apuntes-moodle ul.pestanas-cabecera li:first-child a {
+  color: var(--color-accent);
+}
+
+.apuntes-moodle .pestana {
+  padding: 20px 30px 30px 30px;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+}
+
+.apuntes-moodle .pestana h3 {
+  margin: 0 0 1rem 0;
+  padding-top: 10px;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  line-height: 20px;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+
+.apuntes-moodle .pestana + .pestana {
+  border-top: 1px solid var(--color-border);
+}
+
+.apuntes-moodle .pestana figure {
+  margin: 1.25rem 0 0 0;
+}
+
+/* ------------------------------------------------------------
+   Imagen con texto al lado (bloque «text aside» de Rise)
+   ------------------------------------------------------------
+   <div class="imagen-lateral"><figure>…</figure><div><p>…</p></div></div>
+*/
+.apuntes-moodle .imagen-lateral {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: var(--block-padding) 0;
+}
+
+.apuntes-moodle .imagen-lateral figure {
+  margin: 0;
+}
+
+.apuntes-moodle .imagen-lateral p {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* ------------------------------------------------------------
+   Galería de dos columnas
+   ------------------------------------------------------------
+   <div class="galeria"><figure>…</figure><figure>…</figure></div>
+*/
+.apuntes-moodle .galeria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: var(--block-padding) 0;
+}
+
+.apuntes-moodle .galeria figure {
+  margin: 0;
+}
+
+.apuntes-moodle .galeria figcaption {
+  border-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   Tarjeta de vídeo o recurso externo (bloque «multimedia» de Rise)
+   ------------------------------------------------------------
+   <div class="tarjeta-video">
+     <p class="tarjeta-video-proveedor">YouTube</p>
+     <figure>…miniatura…</figure>
+     <p class="tarjeta-video-titulo">Título</p>
+     <p>Descripción…</p>
+     <p><a class="tarjeta-video-enlace" href="https://…">Ver en YouTube</a></p>
+   </div>
+*/
+.apuntes-moodle .tarjeta-video {
+  margin: var(--block-padding) 0;
+  padding: 30px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.apuntes-moodle .tarjeta-video p {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.apuntes-moodle .tarjeta-video figure {
+  margin: 0 0 0.75rem 0;
+}
+
+.apuntes-moodle .tarjeta-video .tarjeta-video-proveedor {
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 14px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.apuntes-moodle .tarjeta-video .tarjeta-video-titulo {
+  margin: 10px 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.apuntes-moodle a.tarjeta-video-enlace {
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.apuntes-moodle a.tarjeta-video-enlace::after {
+  content: " \203A";
+  font-size: 1rem;
 }
 
 /* ------------------------------------------------------------
@@ -381,18 +934,21 @@ div[data-widget="bs-carousel"] .carousel-caption {
    ------------------------------------------------------------
 */
 .apuntes-moodle .indice {
-  margin: 1.5rem 0;
-  padding: 1.25rem 1.5rem;
-  background: var(--color-background-muted);
-  border: 1px solid var(--color-border);
+  margin: var(--block-padding) 0;
+  padding: 30px;
+  background: var(--color-background);
   border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
 }
 
 .apuntes-moodle .indice h2 {
   margin-top: 0;
   margin-bottom: 0.75rem;
-  border-bottom: 0;
-  padding-bottom: 0;
+  font-size: 1.375rem;
+}
+
+.apuntes-moodle .indice h2::before {
+  display: none;
 }
 
 .apuntes-moodle .indice ol {
@@ -420,39 +976,63 @@ div[data-widget="bs-carousel"] .carousel-caption {
   height: 1px;
   margin: 2rem 0;
   border: 0;
-  background: linear-gradient(90deg, transparent 0%, var(--color-border) 20%, var(--color-accent) 50%, var(--color-border) 80%, transparent 100%);
+  background: var(--color-border);
 }
 
 /* ------------------------------------------------------------
-   Desplegables (details/summary)
+   Desplegables (details/summary) con el aspecto del acordeón de Rise
    ------------------------------------------------------------
 */
 .apuntes-moodle details {
-  margin: 1rem 0;
+  margin: var(--block-padding) 0;
   padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
-  background: var(--color-background-muted);
+  background: var(--color-background);
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-panel);
 }
 
 .apuntes-moodle details summary {
-  padding: 0.75rem 1rem;
+  position: relative;
+  padding: 30px 60px 30px 30px;
   cursor: pointer;
+  list-style: none;
+  color: var(--color-text-heading);
   font-family: var(--font-heading);
+  font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.apuntes-moodle details summary::-webkit-details-marker {
+  display: none;
+}
+
+.apuntes-moodle details summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.apuntes-moodle details[open] summary::after {
+  content: "\2212";
 }
 
 .apuntes-moodle details summary:hover {
-  background: var(--color-accent-light);
+  color: var(--color-accent);
 }
 
-.apuntes-moodle details[open] summary {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.apuntes-moodle details > * {
-  padding: 0.75rem 1rem;
+.apuntes-moodle details > *:not(summary) {
+  margin: 0;
+  padding: 0 30px 30px 30px;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.5;
 }
 
 /* ------------------------------------------------------------
@@ -462,11 +1042,12 @@ div[data-widget="bs-carousel"] .carousel-caption {
 .apuntes-moodle .h5p-container {
   position: relative;
   width: 100%;
-  margin: 1.5rem 0;
+  margin: var(--block-padding) 0;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
   overflow: hidden;
-  background: var(--color-background-muted);
+  background: var(--color-background);
+  box-shadow: var(--shadow-panel);
 }
 
 .apuntes-moodle .h5p-container iframe {
@@ -476,39 +1057,71 @@ div[data-widget="bs-carousel"] .carousel-caption {
 }
 
 /* ------------------------------------------------------------
-   Imágenes
+   Imágenes (bloque «imagen» de Rise: pie pequeño con línea debajo)
    ------------------------------------------------------------
 */
 .apuntes-moodle img {
+  display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--border-radius);
+  margin: 0 auto;
+  border-radius: 0;
 }
 
 .apuntes-moodle figure {
-  margin: 1.5rem 0;
+  margin: var(--block-padding) 0;
 }
 
 .apuntes-moodle figcaption {
-  margin-top: 0.5rem;
-  padding: 0.5rem;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  text-align: center;
-  font-style: italic;
+  margin-top: 7.5px;
+  padding: 13px 0;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
 /* ------------------------------------------------------------
-   Citas
+   Citas (bloque «cita c» de Rise: comillas grandes en gris)
    ------------------------------------------------------------
+   <blockquote><p>Texto de la cita.</p><p>— <strong>Autora</strong> (año)</p></blockquote>
 */
 .apuntes-moodle blockquote {
-  margin: 1.5rem 0;
-  padding: 1rem 1.5rem;
-  color: var(--color-text-muted);
-  background: var(--color-background-muted);
-  border-left: 4px solid var(--color-accent);
+  position: relative;
+  margin: 4rem 0 var(--block-padding) 0;
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  font-style: normal;
+}
+
+.apuntes-moodle blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: -3.5rem;
+  left: -2.25rem;
+  color: #eeeeee;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 9rem;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 0;
+}
+
+.apuntes-moodle blockquote p {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
   font-style: italic;
+  line-height: 2;
+}
+
+.apuntes-moodle blockquote p:last-child {
+  font-style: normal;
 }
 
 /* ------------------------------------------------------------
@@ -521,26 +1134,60 @@ div[data-widget="bs-carousel"] .carousel-caption {
   }
 
   .apuntes-moodle h1 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
 
   .apuntes-moodle h2 {
-    font-size: 1.25rem;
+    font-size: 1.625rem;
   }
 
   .apuntes-moodle h3 {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 
   .apuntes-moodle th,
   .apuntes-moodle td {
     padding: 0.5rem 0.75rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .apuntes-moodle table {
+    display: block;
+    overflow-x: auto;
   }
 
   .apuntes-moodle pre {
     padding: 1rem;
     font-size: 0.9rem;
+  }
+
+  .apuntes-moodle .banner {
+    padding: 30px;
+  }
+
+  .apuntes-moodle .banner p,
+  .apuntes-moodle .destacado-ligero p {
+    font-size: 1.375rem;
+  }
+
+  .apuntes-moodle .tarjeta-enlace {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .apuntes-moodle .imagen-lateral,
+  .apuntes-moodle .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .apuntes-moodle ul.pestanas-cabecera {
+    flex-direction: column;
+  }
+
+  .apuntes-moodle ul.pestanas-cabecera li {
+    border-left: 1px solid var(--color-border);
   }
 }
 
