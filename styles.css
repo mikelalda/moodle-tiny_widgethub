@@ -2384,13 +2384,45 @@ div[data-widget=bs-carousel] .carousel-indicators li::marker {
 }
 /* <<< APUNTES scorm2libro: fin */
 
-/* Botón de «Apuntes · Como Rise · Tarjeta con botón» dentro del editor: al escribir en él el ratón está encima y el
-   :hover de los apuntes pondría el texto en blanco; en el editor el texto sigue en negro. Va fuera del bloque generado
-   para que no se pierda al regenerarlo. */
-.mce-content-body .apuntes-moodle a.boton,
-.mce-content-body .apuntes-moodle a.boton:hover,
-.mce-content-body .apuntes-moodle a.boton:focus,
-.mce-content-body .apuntes-moodle a.boton[data-mce-selected] {
+/* Botón de «Apuntes · Como Rise · Tarjeta con botón» en libros y páginas: el tema (boost_union, style/birtlh.css)
+   pinta los enlaces con «.path-mod-book .box a» y «#page-mod-page-view #page-content a» (azul de acento y gris al
+   pasar el ratón), que se cargan después y pisan el botón. Aquí se recupera su aspecto con más especificidad.
+   Va fuera del bloque generado para que no se pierda al regenerarlo. */
+.path-mod-book .box .apuntes-moodle a.boton,
+#page-mod-page-view #page-content .apuntes-moodle a.boton {
   color: var(--color-text, #000000);
-  background: var(--color-accent, #00a1c0);
+  text-decoration: none;
+}
+
+.path-mod-book .box .apuntes-moodle a.boton:hover,
+#page-mod-page-view #page-content .apuntes-moodle a.boton:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Lo mismo en el componente proceso: botón «Iniciar», flechas e índice de pasos. */
+.path-mod-book .box .apuntes-moodle a.proceso-iniciar,
+.path-mod-book .box .apuntes-moodle a.proceso-iniciar:hover,
+#page-mod-page-view #page-content .apuntes-moodle a.proceso-iniciar,
+#page-mod-page-view #page-content .apuntes-moodle a.proceso-iniciar:hover {
+  color: #000000;
+  text-decoration: none;
+}
+
+.path-mod-book .box .apuntes-moodle a.proceso-flecha,
+.path-mod-book .box .apuntes-moodle a.proceso-flecha:hover,
+#page-mod-page-view #page-content .apuntes-moodle a.proceso-flecha,
+#page-mod-page-view #page-content .apuntes-moodle a.proceso-flecha:hover {
+  color: #ffffff;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.path-mod-book .box .apuntes-moodle ul.proceso-indice a,
+.path-mod-book .box .apuntes-moodle ul.proceso-indice a:hover,
+#page-mod-page-view #page-content .apuntes-moodle ul.proceso-indice a,
+#page-mod-page-view #page-content .apuntes-moodle ul.proceso-indice a:hover {
+  color: #000000;
+  font-weight: 400;
+  text-decoration: none;
 }
