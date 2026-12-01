@@ -1555,6 +1555,15 @@ div[data-widget="bs-carousel"] .carousel-caption {
   margin-bottom: 30px;
 }
 
+/* Botón de la tarjeta con botón: al escribir en él el ratón está encima, y el :hover del libro pondría el texto en
+   blanco; en el editor el texto sigue en negro. */
+.apuntes-moodle a.boton:hover,
+.apuntes-moodle a.boton:focus,
+.apuntes-moodle a.boton[data-mce-selected] {
+  color: var(--color-text, #000000);
+  background: var(--color-accent, #00a1c0);
+}
+
 /* Recuadro «H5P pendiente» del widget: se pulsa y luego el botón H5P del editor lo sustituye por el contenido. */
 .h5p-placeholder[data-apuntes-pendiente] {
   display: block !important;
