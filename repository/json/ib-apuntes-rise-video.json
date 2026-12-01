@@ -1,0 +1,42 @@
+{
+  "key": "apuntes-rise-video",
+  "name": "Apuntes · Como Rise · Tarjeta de vídeo",
+  "category": "apuntes",
+  "order": "r10",
+  "icon": "fa fa-youtube-play",
+  "instructions": "Vídeo o contenido externo como en Rise, pero enlazado (el Libro no admite iframes que no sean H5P): proveedor, título, descripción y enlace. Para un vídeo con preguntas, usa un H5P.\n",
+  "engine": "ejs",
+  "template": "<div class=\"tarjeta-video\" data-widget=\"apuntes-rise-video\">\n<p class=\"tarjeta-video-proveedor\"><%= proveedor %></p>\n<p class=\"tarjeta-video-titulo\"><%= titulo %></p>\n<% if (descripcion) { %><p><%= descripcion %></p><% } %>\n<p><a class=\"tarjeta-video-enlace\" href=\"<%= url %>\">Ver en <%= proveedor %>: <%= titulo %></a></p>\n</div>\n<p><br></p>\n",
+  "selectors": "div.tarjeta-video[data-widget=\"apuntes-rise-video\"]",
+  "parameters": [
+    {
+      "name": "proveedor",
+      "title": "Proveedor",
+      "value": "YouTube"
+    },
+    {
+      "name": "titulo",
+      "title": "Título del vídeo",
+      "value": "Título del vídeo"
+    },
+    {
+      "name": "descripcion",
+      "title": "Descripción (qué observar, duración)",
+      "type": "textarea",
+      "value": ""
+    },
+    {
+      "name": "url",
+      "title": "URL del vídeo (https)",
+      "value": "https://",
+      "bind": "attr('href', 'a.tarjeta-video-enlace')"
+    }
+  ],
+  "contextmenu": [
+    {
+      "actions": "cut | remove"
+    }
+  ],
+  "author": "Kit scorm2libro",
+  "version": "1.0.0"
+}

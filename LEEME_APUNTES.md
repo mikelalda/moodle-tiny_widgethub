@@ -6,7 +6,7 @@ los cambios están en la rama `apuntes`). Añade al plugin original:
 - **Estilos de los apuntes** (`estilos_apuntes_moodle.css` sin la regla `body`) al final de `styles.css` (todas las
   páginas de Moodle) y de `editor_styles.css` (dentro del editor, con ayudas visuales). Están entre las marcas
   `>>> APUNTES scorm2libro` y `<<< APUNTES scorm2libro`.
-- **19 widgets de serie** en la categoría «apuntes» (`repository/ib-apuntes-*.yml` y `repository/json/ib-apuntes-*.json`):
+- **29 widgets de serie** en la categoría «apuntes» (`repository/ib-apuntes-*.yml` y `repository/json/ib-apuntes-*.json`):
   - `apuntes-pagina`: Apuntes · Página nueva (contenedor y título)
   - `apuntes-objetivos`: Apuntes · Objetivos de aprendizaje
   - `apuntes-indice`: Apuntes · Mapa del contenido
@@ -26,6 +26,16 @@ los cambios están en la rama `apuntes`). Añade al plugin original:
   - `apuntes-cita`: Apuntes · Cita
   - `apuntes-revisar`: Apuntes · Revisar la página (informe)
   - `apuntes-limpiar`: Apuntes · Limpiar formato pegado
+  - `apuntes-rise-cabecera`: Apuntes · Como Rise · Cabecera de lección
+  - `apuntes-rise-banner`: Apuntes · Como Rise · Imagen con texto superpuesto
+  - `apuntes-rise-destacado`: Apuntes · Como Rise · Texto destacado (statement)
+  - `apuntes-rise-lista`: Apuntes · Como Rise · Lista numerada en círculos
+  - `apuntes-rise-boton`: Apuntes · Como Rise · Tarjeta con botón
+  - `apuntes-rise-acordeon`: Apuntes · Como Rise · Acordeón plegable
+  - `apuntes-rise-pestanas`: Apuntes · Como Rise · Pestañas
+  - `apuntes-rise-imagen-lateral`: Apuntes · Como Rise · Imagen con texto al lado
+  - `apuntes-rise-galeria`: Apuntes · Como Rise · Galería de dos columnas
+  - `apuntes-rise-video`: Apuntes · Como Rise · Tarjeta de vídeo
 
 ## H5P en el editor
 
@@ -54,7 +64,7 @@ pregunta, opciones y solución explicada en un desplegable (no corrige ni puntú
 - **Sitio sin WidgetHub**: copia esta carpeta en `lib/editor/tiny/plugins/widgethub` (o clona el repositorio ahí con
   `git clone -b apuntes …`) y completa la instalación desde Administración del sitio > Notificaciones. Los widgets y
   los estilos quedan activos sin más pasos.
-- **Sitio con WidgetHub ya instalado**: sustituye la carpeta y completa la actualización (la versión `2026082507`
+- **Sitio con WidgetHub ya instalado**: sustituye la carpeta y completa la actualización (la versión `2026082511`
   fuerza la purga de cachés). Después, en la administración de WidgetHub, abre **Actualizar widgets**, marca los
   widgets «apuntes-*» y actualízalos. En un Moodle de pruebas, `recargar_widgets_apuntes.php` del kit lo hace por CLI.
 

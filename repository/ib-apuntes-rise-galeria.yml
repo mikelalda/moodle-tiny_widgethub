@@ -1,0 +1,33 @@
+key: apuntes-rise-galeria
+name: Apuntes · Como Rise · Galería de dos columnas
+category: apuntes
+order: r09
+icon: fa fa-th-large
+instructions: >
+  Galería de Rise: imágenes en dos columnas, cada una con su pie. Para añadir, mover o quitar imágenes, usa el menú
+  contextual sobre una imagen; la imagen se cambia con «Propiedades» del editor de imágenes.
+engine: ejs
+template: |
+  <div class="galeria" data-widget="apuntes-rise-galeria">
+  <% for (var i = 1; i <= imagenes; i++) { %>
+  <figure><img src="<%= imagen %>" alt=""><figcaption>Pie de la imagen <%= i %></figcaption></figure>
+  <% } %>
+  </div>
+  <p><br></p>
+selectors: div.galeria[data-widget="apuntes-rise-galeria"]
+parameters:
+  - name: imagen
+    title: Imagen inicial (se cambia después en cada figura)
+    type: image
+    value: ""
+  - name: imagenes
+    title: Número de imágenes
+    value: 2
+    min: 1
+    max: 12
+contextmenu:
+  - predicate: figure
+    actions: moveup movedown insertafter | remove
+  - actions: cut | remove
+author: Kit scorm2libro
+version: 1.0.0

@@ -1,0 +1,35 @@
+key: apuntes-rise-acordeon
+name: Apuntes · Como Rise · Acordeón plegable
+category: apuntes
+order: r06
+icon: fa fa-bars
+instructions: >
+  Acordeón de Rise: cada panel se abre y se cierra con «+» y «−» (sin JavaScript). En el editor se ven todos los
+  paneles abiertos para poder escribir; el alumnado los ve plegados. Para añadir, mover o quitar paneles, usa el menú
+  contextual sobre el título de un panel.
+engine: ejs
+template: |
+  <div class="acordeon" data-widget="apuntes-rise-acordeon">
+  <% for (var i = 1; i <= paneles; i++) { %>
+  <details>
+  <summary>Apartado <%= i %></summary>
+  <div>
+  <p>Contenido del apartado <%= i %>.</p>
+  </div>
+  </details>
+  <% } %>
+  </div>
+  <p><br></p>
+selectors: div.acordeon[data-widget="apuntes-rise-acordeon"]
+parameters:
+  - name: paneles
+    title: Número de paneles
+    value: 3
+    min: 1
+    max: 15
+contextmenu:
+  - predicate: details
+    actions: moveup movedown insertafter | remove
+  - actions: cut | remove
+author: Kit scorm2libro
+version: 1.0.0

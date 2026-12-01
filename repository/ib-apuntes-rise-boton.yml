@@ -1,0 +1,39 @@
+key: apuntes-rise-boton
+name: Apuntes · Como Rise · Tarjeta con botón
+category: apuntes
+order: r05
+icon: fa fa-hand-pointer-o
+instructions: >
+  Bloque «botón» de Rise: una tarjeta con título y descripción a la izquierda y el botón a la derecha. El texto del
+  botón debe decir a dónde lleva.
+template: |
+  <div class="tarjeta-enlace" data-widget="apuntes-rise-boton">
+  <div class="tarjeta-enlace-texto">
+  <p><strong>{{titulo}}</strong></p>
+  <p>{{descripcion}}</p>
+  </div>
+  <a class="boton" href="{{url}}">{{boton}}</a>
+  </div>
+  <p><br></p>
+selectors: div.tarjeta-enlace[data-widget="apuntes-rise-boton"]
+parameters:
+  - name: titulo
+    title: Título
+    value: Para saber más
+    bind: text('.tarjeta-enlace-texto strong')
+  - name: descripcion
+    title: Descripción (qué encontrará)
+    type: textarea
+    value: Qué encontrará en el enlace y por qué le interesa.
+  - name: boton
+    title: Texto del botón
+    value: Leer el artículo
+    bind: text('a.boton')
+  - name: url
+    title: URL (https)
+    value: https://
+    bind: attr('href', 'a.boton')
+contextmenu:
+  - actions: cut | remove
+author: Kit scorm2libro
+version: 1.0.0

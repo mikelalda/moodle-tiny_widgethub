@@ -1,0 +1,31 @@
+{
+  "key": "apuntes-rise-pestanas",
+  "name": "Apuntes · Como Rise · Pestañas",
+  "category": "apuntes",
+  "order": "r07",
+  "icon": "fa fa-folder-o",
+  "instructions": "Pestañas de Rise: el alumnado ve una pestaña cada vez y cambia pulsando la cabecera (solo CSS, sin JavaScript). En el editor se ven todas las secciones, cada una con su título. Si cambias el nombre de una pestaña, cámbialo en la cabecera y en el título de su sección. Para añadir, mover o quitar pestañas, usa el menú contextual sobre una pestaña de la cabecera (su sección la acompaña). Máximo 10 pestañas.\n",
+  "engine": "ejs",
+  "template": "<% var base = 'pestana-' + Math.random().toString(36).slice(2, 8); %>\n<div class=\"pestanas\" data-widget=\"apuntes-rise-pestanas\">\n<ul class=\"pestanas-cabecera\">\n<% for (var i = 1; i <= pestanas; i++) { %>\n  <li><a href=\"#<%= base %>-<%= i %>\">Pestaña <%= i %></a></li>\n<% } %>\n</ul>\n<% for (var i = 1; i <= pestanas; i++) { %>\n<section class=\"pestana\" id=\"<%= base %>-<%= i %>\">\n<h3>Pestaña <%= i %></h3>\n<p>Contenido de la pestaña <%= i %>.</p>\n</section>\n<% } %>\n</div>\n<p><br></p>\n",
+  "selectors": "div.pestanas[data-widget=\"apuntes-rise-pestanas\"]",
+  "parameters": [
+    {
+      "name": "pestanas",
+      "title": "Número de pestañas",
+      "value": 3,
+      "min": 2,
+      "max": 10
+    }
+  ],
+  "contextmenu": [
+    {
+      "predicate": "ul.pestanas-cabecera li",
+      "actions": "moveup movedown insertafter | remove"
+    },
+    {
+      "actions": "cut | remove"
+    }
+  ],
+  "author": "Kit scorm2libro",
+  "version": "1.0.0"
+}

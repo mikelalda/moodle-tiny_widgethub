@@ -1,0 +1,39 @@
+{
+  "key": "apuntes-rise-banner",
+  "name": "Apuntes · Como Rise · Imagen con texto superpuesto",
+  "category": "apuntes",
+  "order": "r02",
+  "icon": "fa fa-picture-o",
+  "instructions": "Banner de Rise: la foto de fondo, oscurecida, con el texto en blanco encima y, opcionalmente, el crédito de la foto. La imagen se cambia después con «Propiedades»; el texto se edita directamente.\n",
+  "engine": "ejs",
+  "template": "<div class=\"banner-imagen\" data-widget=\"apuntes-rise-banner\">\n<img src=\"<%= imagen %>\" alt=\"\">\n<div class=\"banner\">\n<p><strong><%= texto %></strong></p>\n<% if (credito) { %><p class=\"banner-credito\"><%= credito %></p><% } %>\n</div>\n</div>\n<p><br></p>\n",
+  "selectors": "div.banner-imagen[data-widget=\"apuntes-rise-banner\"]",
+  "parameters": [
+    {
+      "name": "imagen",
+      "title": "Foto de fondo",
+      "type": "image",
+      "value": "",
+      "bind": "attr('src', 'img')"
+    },
+    {
+      "name": "texto",
+      "title": "Texto superpuesto",
+      "type": "textarea",
+      "value": "La idea principal de la lección, en una o dos frases.",
+      "bind": "text('.banner strong')"
+    },
+    {
+      "name": "credito",
+      "title": "Crédito de la foto (opcional)",
+      "value": ""
+    }
+  ],
+  "contextmenu": [
+    {
+      "actions": "cut | remove"
+    }
+  ],
+  "author": "Kit scorm2libro",
+  "version": "1.0.0"
+}

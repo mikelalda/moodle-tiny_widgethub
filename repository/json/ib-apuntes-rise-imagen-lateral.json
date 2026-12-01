@@ -1,0 +1,39 @@
+{
+  "key": "apuntes-rise-imagen-lateral",
+  "name": "Apuntes · Como Rise · Imagen con texto al lado",
+  "category": "apuntes",
+  "order": "r08",
+  "icon": "fa fa-columns",
+  "instructions": "Bloque «text aside» de Rise: la imagen (con su pie) a la izquierda y el texto a la derecha. En el móvil, una columna.\n",
+  "template": "<div class=\"imagen-lateral\" data-widget=\"apuntes-rise-imagen-lateral\">\n<figure><img src=\"{{imagen}}\" alt=\"{{alt}}\"><figcaption>{{pie}}</figcaption></figure>\n<div>\n<p>Texto que acompaña a la imagen.</p>\n</div>\n</div>\n<p><br></p>\n",
+  "selectors": "div.imagen-lateral[data-widget=\"apuntes-rise-imagen-lateral\"]",
+  "parameters": [
+    {
+      "name": "imagen",
+      "title": "Imagen",
+      "type": "image",
+      "value": "",
+      "bind": "attr('src', 'img')"
+    },
+    {
+      "name": "alt",
+      "title": "Texto alternativo",
+      "type": "textarea",
+      "value": "",
+      "bind": "attr('alt', 'img')"
+    },
+    {
+      "name": "pie",
+      "title": "Pie de la imagen (y fuente)",
+      "value": "Fuente: …",
+      "bind": "text('figcaption')"
+    }
+  ],
+  "contextmenu": [
+    {
+      "actions": "cut | remove"
+    }
+  ],
+  "author": "Kit scorm2libro",
+  "version": "1.0.0"
+}

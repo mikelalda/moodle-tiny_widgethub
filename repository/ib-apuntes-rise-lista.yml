@@ -1,0 +1,29 @@
+key: apuntes-rise-lista
+name: Apuntes · Como Rise · Lista numerada en círculos
+category: apuntes
+order: r04
+icon: fa fa-list-ol
+instructions: >
+  Lista numerada de Rise (números en círculos). Cada elemento: título en color y explicación. Para añadir, mover o
+  quitar elementos, usa el menú contextual sobre un elemento.
+engine: ejs
+template: |
+  <ol class="lista-numerada" data-widget="apuntes-rise-lista">
+  <% for (var i = 1; i <= elementos; i++) { %>
+    <li><strong class="acento">Título <%= i %>.</strong><br>Explicación del elemento <%= i %>.</li>
+  <% } %>
+  </ol>
+  <p><br></p>
+selectors: ol.lista-numerada[data-widget="apuntes-rise-lista"]
+parameters:
+  - name: elementos
+    title: Número de elementos
+    value: 3
+    min: 1
+    max: 15
+contextmenu:
+  - predicate: li
+    actions: moveup movedown insertafter | remove
+  - actions: cut | remove
+author: Kit scorm2libro
+version: 1.0.0
