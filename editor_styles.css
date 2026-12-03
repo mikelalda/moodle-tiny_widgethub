@@ -918,6 +918,12 @@ div[data-widget="bs-carousel"] .carousel-caption {
       display: block;
     }
 
+    /* Con un CSS anterior a 1.7.1 cargado a la vez (WidgetHub o tema sin actualizar), su regla mostraría también la
+       primera pestaña al ampliar una imagen de otra: esta, más específica, la oculta. */
+    .apuntes-moodle .pestanas:has(> .pestana:not(:first-of-type):target, > .pestana:not(:first-of-type) :target) > .pestana:first-of-type:not(:target):not(:has(:target)) {
+      display: none;
+    }
+
     .apuntes-moodle .pestanas > .pestana + .pestana {
       border-top: 0;
     }
@@ -1098,6 +1104,7 @@ div[data-widget="bs-carousel"] .carousel-caption {
     .apuntes-moodle .proceso > .proceso-ancla:target + .proceso-pantalla,
     .apuntes-moodle .proceso > .proceso-pantalla:has(:target),
     .apuntes-moodle .proceso:not(:has(> .proceso-ancla:target, > .proceso-pantalla :target)) > .proceso-pantalla:first-of-type { display: block; }
+    .apuntes-moodle .proceso:has(> .proceso-pantalla:not(:first-of-type) :target) > .proceso-pantalla:first-of-type:not(:has(:target)) { display: none; }
   }
 }
 

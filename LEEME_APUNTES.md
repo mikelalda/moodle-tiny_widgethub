@@ -64,7 +64,7 @@ pregunta, opciones y solución explicada en un desplegable (no corrige ni puntú
 - **Sitio sin WidgetHub**: copia esta carpeta en `lib/editor/tiny/plugins/widgethub` (o clona el repositorio ahí con
   `git clone -b apuntes …`) y completa la instalación desde Administración del sitio > Notificaciones. Los widgets y
   los estilos quedan activos sin más pasos.
-- **Sitio con WidgetHub ya instalado**: sustituye la carpeta y completa la actualización (la versión `2026111305`
+- **Sitio con WidgetHub ya instalado**: sustituye la carpeta y completa la actualización (la versión `2026111306`
   fuerza la purga de cachés). Después, en la administración de WidgetHub, abre **Actualizar widgets**, marca los
   widgets «apuntes-*» y actualízalos. En un Moodle de pruebas, `recargar_widgets_apuntes.php` del kit lo hace por CLI.
 
