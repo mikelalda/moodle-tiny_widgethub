@@ -1702,12 +1702,14 @@ div[data-widget=bs-carousel] .carousel-indicators li::marker {
   margin-bottom: 0;
 }
 
+/* INICIO COMPONENTE PESTANAS */
 /* ------------------------------------------------------------
    Pestañas de Rise
    ------------------------------------------------------------
    La cabecera enlaza con cada sección (anclas en la misma página). En los navegadores con :has()
    (todos los actuales) se ve una sola pestaña a la vez, como en Rise, sin JavaScript (:target); en los
-   demás y al imprimir, todas visibles. Admite hasta 10 pestañas por grupo.
+   demás y al imprimir, todas visibles. Admite hasta 10 pestañas por grupo. Una pestaña con el destino (:target)
+   dentro —la ventana de «Ampliar imagen» o su cierre— sigue siendo la pestaña visible.
    <div class="pestanas">
      <ul class="pestanas-cabecera"><li><a href="#p-1">Uno</a></li>…</ul>
      <section class="pestana" id="p-1"><h3>Uno</h3>…</section>
@@ -1790,7 +1792,8 @@ div[data-widget=bs-carousel] .carousel-indicators li::marker {
     }
 
     .apuntes-moodle .pestanas > .pestana:target,
-    .apuntes-moodle .pestanas:not(:has(> .pestana:target)) > .pestana:first-of-type {
+    .apuntes-moodle .pestanas > .pestana:has(:target),
+    .apuntes-moodle .pestanas:not(:has(> .pestana:target, > .pestana :target)) > .pestana:first-of-type {
       display: block;
     }
 
@@ -1809,43 +1812,44 @@ div[data-widget=bs-carousel] .carousel-indicators li::marker {
       white-space: nowrap;
     }
 
-    .apuntes-moodle .pestanas:has(> .pestana:target) ul.pestanas-cabecera li:first-child {
+    .apuntes-moodle .pestanas:has(> .pestana:target, > .pestana :target) ul.pestanas-cabecera li:first-child {
       background: var(--color-background-muted);
       border-bottom-color: var(--color-border);
     }
 
-    .apuntes-moodle .pestanas:has(> .pestana:target) ul.pestanas-cabecera li:first-child a {
+    .apuntes-moodle .pestanas:has(> .pestana:target, > .pestana :target) ul.pestanas-cabecera li:first-child a {
       color: var(--color-text);
     }
 
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(1):target) ul.pestanas-cabecera li:nth-child(1),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(2):target) ul.pestanas-cabecera li:nth-child(2),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(3):target) ul.pestanas-cabecera li:nth-child(3),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(4):target) ul.pestanas-cabecera li:nth-child(4),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(5):target) ul.pestanas-cabecera li:nth-child(5),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(6):target) ul.pestanas-cabecera li:nth-child(6),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(7):target) ul.pestanas-cabecera li:nth-child(7),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(8):target) ul.pestanas-cabecera li:nth-child(8),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(9):target) ul.pestanas-cabecera li:nth-child(9),
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(10):target) ul.pestanas-cabecera li:nth-child(10) {
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(1):target, > .pestana:nth-of-type(1) :target) ul.pestanas-cabecera li:nth-child(1),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(2):target, > .pestana:nth-of-type(2) :target) ul.pestanas-cabecera li:nth-child(2),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(3):target, > .pestana:nth-of-type(3) :target) ul.pestanas-cabecera li:nth-child(3),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(4):target, > .pestana:nth-of-type(4) :target) ul.pestanas-cabecera li:nth-child(4),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(5):target, > .pestana:nth-of-type(5) :target) ul.pestanas-cabecera li:nth-child(5),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(6):target, > .pestana:nth-of-type(6) :target) ul.pestanas-cabecera li:nth-child(6),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(7):target, > .pestana:nth-of-type(7) :target) ul.pestanas-cabecera li:nth-child(7),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(8):target, > .pestana:nth-of-type(8) :target) ul.pestanas-cabecera li:nth-child(8),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(9):target, > .pestana:nth-of-type(9) :target) ul.pestanas-cabecera li:nth-child(9),
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(10):target, > .pestana:nth-of-type(10) :target) ul.pestanas-cabecera li:nth-child(10) {
       background: var(--color-background);
       border-bottom-color: transparent;
     }
 
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(1):target) ul.pestanas-cabecera li:nth-child(1) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(2):target) ul.pestanas-cabecera li:nth-child(2) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(3):target) ul.pestanas-cabecera li:nth-child(3) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(4):target) ul.pestanas-cabecera li:nth-child(4) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(5):target) ul.pestanas-cabecera li:nth-child(5) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(6):target) ul.pestanas-cabecera li:nth-child(6) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(7):target) ul.pestanas-cabecera li:nth-child(7) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(8):target) ul.pestanas-cabecera li:nth-child(8) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(9):target) ul.pestanas-cabecera li:nth-child(9) a,
-    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(10):target) ul.pestanas-cabecera li:nth-child(10) a {
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(1):target, > .pestana:nth-of-type(1) :target) ul.pestanas-cabecera li:nth-child(1) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(2):target, > .pestana:nth-of-type(2) :target) ul.pestanas-cabecera li:nth-child(2) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(3):target, > .pestana:nth-of-type(3) :target) ul.pestanas-cabecera li:nth-child(3) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(4):target, > .pestana:nth-of-type(4) :target) ul.pestanas-cabecera li:nth-child(4) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(5):target, > .pestana:nth-of-type(5) :target) ul.pestanas-cabecera li:nth-child(5) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(6):target, > .pestana:nth-of-type(6) :target) ul.pestanas-cabecera li:nth-child(6) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(7):target, > .pestana:nth-of-type(7) :target) ul.pestanas-cabecera li:nth-child(7) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(8):target, > .pestana:nth-of-type(8) :target) ul.pestanas-cabecera li:nth-child(8) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(9):target, > .pestana:nth-of-type(9) :target) ul.pestanas-cabecera li:nth-child(9) a,
+    .apuntes-moodle .pestanas:has(> .pestana:nth-of-type(10):target, > .pestana:nth-of-type(10) :target) ul.pestanas-cabecera li:nth-child(10) a {
       color: var(--color-accent);
     }
   }
 }
+/* FIN COMPONENTE PESTANAS */
 
 /* INICIO COMPONENTE PROCESO */
 .apuntes-moodle .proceso {
@@ -1971,7 +1975,8 @@ div[data-widget=bs-carousel] .carousel-indicators li::marker {
   @media screen {
     .apuntes-moodle .proceso > .proceso-pantalla { display: none; }
     .apuntes-moodle .proceso > .proceso-ancla:target + .proceso-pantalla,
-    .apuntes-moodle .proceso:not(:has(> .proceso-ancla:target)) > .proceso-pantalla:first-of-type { display: block; }
+    .apuntes-moodle .proceso > .proceso-pantalla:has(:target),
+    .apuntes-moodle .proceso:not(:has(> .proceso-ancla:target, > .proceso-pantalla :target)) > .proceso-pantalla:first-of-type { display: block; }
   }
 }
 
